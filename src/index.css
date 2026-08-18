@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, ::before, ::after {
+    font-family: 'Kanit', 'Noto Sans Thai', sans-serif !important;
+  }
+
+  html, body {
+    font-family: 'Kanit', 'Noto Sans Thai', sans-serif !important;
+    background-color: #ffffff;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Kanit', 'Noto Sans Thai', sans-serif !important;
+    font-weight: 400;
+  }
+}
+
+/* ATNT Brand Logo-Inspired Components */
+@layer components {
+  /* Vibrant Brand Primary Button (Royal Blue -> Emerald Green Gradient) */
+  .brand-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 50%, #059669 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    border-radius: 9999px;
+    padding: 13px 28px;
+    min-height: 48px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(29, 78, 216, 0.3), 0 2px 6px rgba(5, 150, 105, 0.2);
+    transition: all 0.2s ease;
+    user-select: none;
+    border: none;
+    letter-spacing: 0.025em;
+  }
+
+  .brand-btn-primary:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #06b6d4 50%, #10b981 100%);
+    box-shadow: 0 6px 22px rgba(37, 99, 235, 0.45), 0 4px 12px rgba(16, 185, 129, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .brand-btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.3);
+  }
+
+  /* Vibrant Green Accent Button */
+  .brand-btn-green {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    border-radius: 9999px;
+    padding: 13px 28px;
+    min-height: 48px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    transition: all 0.2s ease;
+    user-select: none;
+    border: none;
+  }
+
+  .brand-btn-green:hover {
+    background: linear-gradient(135deg, #047857 0%, #059669 100%);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+    transform: translateY(-1px);
+  }
+
+  /* Soft Alternative Button */
+  .brand-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0fdf4;
+    color: #065f46;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    border-radius: 9999px;
+    padding: 13px 28px;
+    min-height: 48px;
+    cursor: pointer;
+    border: 1px solid #bbf7d0;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .brand-btn-secondary:hover {
+    background-color: #dcfce7;
+    border-color: #86efac;
+    color: #047857;
+  }
+
+  /* Crisp White Pill on Vibrant Image */
+  .brand-btn-on-image {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: #1d4ed8;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    border-radius: 9999px;
+    padding: 13px 28px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transition: all 0.2s ease;
+    user-select: none;
+    border: none;
+  }
+
+  .brand-btn-on-image:hover {
+    background-color: #f8fafc;
+    color: #059669;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Circular Icon Control (44px) */
+  .brand-btn-circular {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    color: #1d4ed8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+  }
+
+  .brand-btn-circular:hover {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border-color: #1d4ed8;
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
+  }
+
+  /* Filter Chip with Brand Blue/Green States */
+  .brand-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 9999px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .brand-filter-chip:hover {
+    border-color: #1d4ed8;
+    color: #1d4ed8;
+  }
+
+  .brand-filter-chip-active {
+    background: linear-gradient(135deg, #1d4ed8 0%, #059669 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+  }
+
+  /* Search Pill */
+  .brand-search-pill {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border-radius: 9999px;
+    padding: 9px 18px;
+    height: 42px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+  }
+
+  .brand-search-pill:focus {
+    background-color: #ffffff;
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+}

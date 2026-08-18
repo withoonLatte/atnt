@@ -1,0 +1,15 @@
+# Cloudflare Pages 301 Permanent Redirects for Legacy WordPress URLs
+/wp-admin/*                     /                       301
+/wp-login.php                   /                       301
+/feed/*                         /                       301
+/category/*                     /                       301
+/tag/*                          /                       301
+/author/*                       /                       301
+/index.php                      /                       301
+/about                          /                       301
+/about-us                       /                       301
+/contact-us                     /                       301
+/our-services                   /                       301
+
+# SPA fallback for client-side navigation
+/*                              /index.html             200

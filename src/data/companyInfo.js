@@ -1,0 +1,41 @@
+export const companyInfo = {
+  nameTh: "บริษัท เอทีเอ็นที เทคโนโลยี จำกัด",
+  nameEn: "ATNT TECHNOLOGY CO., LTD.",
+  shortName: "ATNT Technology",
+  taglineTh: "ตัวแทนจำหน่ายและจัดหา Hardware คอมพิวเตอร์ โน้ตบุ๊ก ระบบเน็ตเวิร์ก และแอนตี้ไวรัสระดับองค์กร (B2B)",
+  taglineEn: "Corporate B2B IT Supplier: Computer Hardware, Business Laptops, Network Infrastructure & Enterprise Anti-Virus",
+  juristicId: "0125563021296",
+  foundedYear: "2020",
+  addressTh: "16/264 หมู่บ้านคณาสิริ พุทธมณฑลสาย 4-ศาลายา หมู่ที่ 5 ตำบลศาลากลาง อำเภอบางกรวย จังหวัดนนทบุรี 11130",
+  addressEn: "16/264 Kanasiri Phutthamonthon Sai 4-Salaya, Moo 5, Sala Klang, Bang Kruai, Nonthaburi 11130 Thailand",
+  coordinates: {
+    lat: 13.805560,
+    lng: 100.347520,
+  },
+  googleMapsUrl: "https://maps.google.com/?q=13.805560,100.347520",
+  emails: {
+    sales: "Sales@atnt.co.th",
+    support: "support@atnt.co.th",
+    info: "info@atnt.co.th",
+  },
+  phones: {
+    main: "02-102-4874",
+    mobile: "089-897-4889",
+    hotline: "092-248-7744 (24x7 B2B Corporate Desk)",
+  },
+  lineOfficial: "@atnt-tech",
+  workingHours: "วันจันทร์ - ศุกร์: 08:30 - 17:30 น. (ฝ่ายขาย B2B ให้บริการจัดทำใบเสนอราคาอย่างรวดเร็ว)",
+  certifications: [
+    "Authorized Corporate IT Hardware Partner",
+    "Cisco / Aruba / Ruijie Certified Network Specialist",
+    "Enterprise Anti-Virus & Endpoint Security Partner",
+    "Microsoft Certified Solutions Partner",
+    "ISO/IEC Standard Certified Supplier",
+  ],
+  stats: [
+    { label: "จัดส่งฮาร์ดแวร์สู่องค์กร", value: "15,000+", unit: "Units" },
+    { label: "ลูกค้าธุรกิจ B2B ไว้วางใจ", value: "200+", unit: "Companies" },
+    { label: "ออกใบเสนอราคาด่วน", value: "< 2", unit: "ชั่วโมง" },
+    { label: "รับประกันศูนย์ไทยแท้ 100%", value: "100%", unit: "Genuine" },
+  ],
+};
