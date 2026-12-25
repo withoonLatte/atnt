@@ -1,18 +1,21 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import Navbar from './components/Navbar';
 import HeroBanner from './components/HeroBanner';
-import SliderSection from './components/SliderSection';
-import ServicesGrid from './components/ServicesGrid';
-import AboutSection from './components/AboutSection';
+import BrandMarquee from './components/BrandMarquee';
+import BentoShowcase from './components/BentoShowcase';
+import StickyStorySection from './components/StickyStorySection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
-import { X, ArrowUpRight, ArrowUp, CheckCircle2 } from 'lucide-react';
+import QuoteCartDrawer from './components/QuoteCartDrawer';
+import { X, ArrowUpRight, ArrowUp, CheckCircle2, Plus, Check } from 'lucide-react';
 import { useScrollSpy } from './hooks/useEditorialMotion';
 
 export default function App() {
   const sectionIds = useMemo(() => ['hero', 'services', 'about', 'contact'], []);
   const spySection = useScrollSpy(sectionIds, 160);
   const [selectedService, setSelectedService] = useState(null);
+  const [quoteItems, setQuoteItems] = useState([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
@@ -21,7 +24,6 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Escape closes detail modal
   useEffect(() => {
     if (!selectedService) return;
     const onKey = (e) => {
@@ -44,48 +46,72 @@ export default function App() {
     }
   };
 
-  const handleScrollToContact = () => handleNavigate('contact');
-  const handleScrollToServices = () => handleNavigate('services');
-
-  const handleSlideCta = (target) => {
-    if (target === 'services' || target === 'network' || target === 'cctv') {
-      handleNavigate('services');
-    } else {
-      handleNavigate('contact');
-    }
+  const handleToggleQuoteItem = (service) => {
+    setQuoteItems((prev) => {
+      const exists = prev.some((i) => i.id === service.id);
+      if (exists) return prev.filter((i) => i.id !== service.id);
+      return [...prev, service];
+    });
   };
+
+  const handleRemoveQuoteItem = (id) => {
+    setQuoteItems((prev) => prev.filter((i) => i.id !== id));
+  };
+
+  const handleProceedToForm = () => {
+    setIsCartOpen(false);
+    handleNavigate('contact');
+  };
+
+  const isSelectedInCart =
+    selectedService && quoteItems.some((item) => item.id === selectedService.id);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-emerald-600 selection:text-white">
-      {/* Minimalist Glass Navbar with Scroll Progress Bar & Scroll Spy */}
       <Navbar
         activeSection={spySection}
         onNavigate={handleNavigate}
-        onOpenQuote={handleScrollToContact}
+        onOpenQuote={() => handleNavigate('contact')}
+        quoteCount={quoteItems.length}
+        onOpenCart={() => setIsCartOpen(true)}
       />
 
-      {/* Main Content */}
       <main className="flex-grow">
         <section id="hero">
           <HeroBanner
-            onExploreServices={handleScrollToServices}
-            onRequestQuote={handleScrollToContact}
+            onExploreServices={() => handleNavigate('services')}
+            onRequestQuote={() => handleNavigate('contact')}
           />
         </section>
 
-        <SliderSection onSelectSlideCta={handleSlideCta} />
+        <BrandMarquee />
 
-        <ServicesGrid
+        <BentoShowcase
+          quoteItems={quoteItems}
+          onToggleQuoteItem={handleToggleQuoteItem}
           onSelectService={(svc) => setSelectedService(svc)}
-          onRequestQuote={handleScrollToContact}
+          onOpenCart={() => setIsCartOpen(true)}
         />
 
-        <AboutSection onRequestQuote={handleScrollToContact} />
+        <StickyStorySection onRequestQuote={() => handleNavigate('contact')} />
 
-        <ContactSection />
+        <ContactSection
+          quoteItems={quoteItems}
+          onRemoveQuoteItem={handleRemoveQuoteItem}
+        />
       </main>
 
       <Footer onNavigate={handleNavigate} />
+
+      {/* Slide-over Quote Cart Drawer */}
+      <QuoteCartDrawer
+        isOpen={isCartOpen}
+        items={quoteItems}
+        onClose={() => setIsCartOpen(false)}
+        onRemoveItem={handleRemoveQuoteItem}
+        onClear={() => setQuoteItems([])}
+        onProceedToForm={handleProceedToForm}
+      />
 
       {/* Floating Back-to-Top Pill */}
       <button
@@ -135,9 +161,7 @@ export default function App() {
               >
                 {selectedService.titleTh}
               </h3>
-              <p className="text-xs font-medium text-slate-500">
-                {selectedService.titleEn}
-              </p>
+              <p className="text-xs font-medium text-slate-500">{selectedService.titleEn}</p>
             </div>
 
             <p className="text-sm text-slate-600 leading-relaxed bg-[#F8FAFC] p-5 rounded-2xl border border-slate-200/60">
@@ -150,10 +174,7 @@ export default function App() {
               </h4>
               <div className="space-y-2.5">
                 {selectedService.features.map((feat, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-start gap-2.5 text-sm text-slate-700"
-                  >
+                  <div key={idx} className="flex items-start gap-2.5 text-sm text-slate-700">
                     <CheckCircle2
                       className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
                       aria-hidden="true"
@@ -166,19 +187,35 @@ export default function App() {
 
             <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
               <button
-                onClick={() => setSelectedService(null)}
-                className="brand-btn-secondary text-sm"
+                onClick={() => handleToggleQuoteItem(selectedService)}
+                className={
+                  isSelectedInCart
+                    ? 'brand-btn-accent text-sm'
+                    : 'brand-btn-secondary text-sm'
+                }
               >
-                ปิดหน้าต่าง
+                {isSelectedInCart ? (
+                  <>
+                    <Check className="w-4 h-4" aria-hidden="true" />
+                    <span>อยู่ในรายการแล้ว</span>
+                  </>
+                ) : (
+                  <>
+                    <Plus className="w-4 h-4" aria-hidden="true" />
+                    <span>เพิ่มลงรายการขอราคา</span>
+                  </>
+                )}
               </button>
+
               <button
                 onClick={() => {
+                  if (!isSelectedInCart) handleToggleQuoteItem(selectedService);
                   setSelectedService(null);
-                  handleScrollToContact();
+                  handleNavigate('contact');
                 }}
                 className="brand-btn-primary text-sm"
               >
-                <span>ขอใบเสนอราคาโซลูชันนี้</span>
+                <span>ขอใบเสนอราคาทันที</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>

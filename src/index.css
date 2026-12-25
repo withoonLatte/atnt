@@ -319,6 +319,40 @@
   scrollbar-width: none;
 }
 
+/* Infinite Brand Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Slide-over Drawer */
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -326,7 +360,9 @@
   }
   .reveal,
   .animate-slide-fade,
-  .animate-modal-in {
+  .animate-modal-in,
+  .animate-drawer-in,
+  .marquee-track {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;

@@ -1,9 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, Mail, Menu, X, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { Phone, Mail, Menu, X, ChevronRight, ArrowUpRight, ClipboardList } from 'lucide-react';
 import { companyInfo } from '../data/companyInfo';
 import { useScrollProgress } from '../hooks/useEditorialMotion';
 
-export default function Navbar({ activeSection, onNavigate, onOpenQuote }) {
+export default function Navbar({
+  activeSection,
+  onNavigate,
+  onOpenQuote,
+  quoteCount = 0,
+  onOpenCart,
+}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const progress = useScrollProgress();
@@ -130,14 +136,22 @@ export default function Navbar({ activeSection, onNavigate, onOpenQuote }) {
           </nav>
 
           {/* Right CTA */}
-          <div className="hidden sm:flex items-center gap-3 shrink-0">
-            <a
-              href={`tel:${companyInfo.phones.main}`}
-              className="hidden xl:inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600 hover:text-slate-900 px-3 py-2 transition-colors"
+          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+            <button
+              onClick={onOpenCart}
+              className="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200/80 text-[13px] font-medium text-slate-800 transition-colors"
+              aria-label={`เปิดรายการขอใบเสนอราคา (${quoteCount} รายการ)`}
             >
-              <Phone className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-              <span>{companyInfo.phones.main}</span>
-            </a>
+              <ClipboardList className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+              <span className="hidden md:inline">รายการ</span>
+              <span
+                className={`inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full text-[11px] font-semibold tabular-nums transition-colors ${
+                  quoteCount > 0 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'
+                }`}
+              >
+                {quoteCount}
+              </span>
+            </button>
 
             <button
               onClick={onOpenQuote}
