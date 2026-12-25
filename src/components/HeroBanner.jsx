@@ -1,123 +1,167 @@
 import React from 'react';
-import { ShieldCheck, Monitor, Laptop, Network, ShieldAlert, ArrowRight, Zap, CheckCircle2 } from 'lucide-react';
+import { Laptop, Network, ShieldCheck, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { companyInfo } from '../data/companyInfo';
+import { useReveal, useAnimatedCounter } from '../hooks/useEditorialMotion';
+
+function MetricItem({ icon: Icon, value, label, sublabel, delay }) {
+  const [counterRef, displayValue] = useAnimatedCounter(value, 1100);
+  const [revealRef, visible] = useReveal({ threshold: 0.15 });
+
+  const setRefs = (node) => {
+    counterRef.current = node;
+    revealRef.current = node;
+  };
+
+  return (
+    <div
+      ref={setRefs}
+      className={`editorial-card p-6 sm:p-7 flex flex-col justify-between gap-4 reveal ${delay} ${
+        visible ? 'is-visible' : ''
+      }`}
+    >
+      <div className="flex items-center justify-between">
+        <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-center text-slate-800">
+          <Icon className="w-5 h-5" aria-hidden="true" />
+        </div>
+        <span className="w-2 h-2 rounded-full bg-emerald-500/80" aria-hidden="true" />
+      </div>
+      <div>
+        <p className="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 tabular-nums leading-none">
+          {displayValue}
+        </p>
+        <p className="text-sm font-medium text-slate-900 mt-2">{label}</p>
+        <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{sublabel}</p>
+      </div>
+    </div>
+  );
+}
 
 export default function HeroBanner({ onExploreServices, onRequestQuote }) {
+  const [copyRef, copyVisible] = useReveal({ threshold: 0.05 });
+  const [visualRef, visualVisible] = useReveal({ threshold: 0.05 });
+
+  const highlights = [
+    'เครดิตเทอมนิติบุคคล 30–60 วัน',
+    'ประกันศูนย์ไทยแท้ (On-site Service)',
+    'ออกใบเสนอราคา & e-Tax Invoice รวดเร็ว',
+  ];
+
   return (
-    <section className="relative bg-gradient-to-b from-blue-50/60 via-white to-slate-50 pt-4 pb-12 overflow-hidden">
-      {/* Background Colorful Ambient Glows */}
-      <div className="absolute top-0 right-1/4 w-[600px] h-[350px] bg-blue-400/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-10 left-10 w-[500px] h-[300px] bg-emerald-400/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-40 right-10 w-[400px] h-[250px] bg-cyan-400/20 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10">
-        
-        {/* Main Vibrant Hero Banner Stage (Rich High-Tech Colors) */}
-        <div className="relative w-full min-h-[500px] sm:min-h-[580px] lg:min-h-[620px] rounded-3xl overflow-hidden shadow-2xl border border-blue-100 flex flex-col justify-end p-6 sm:p-12 lg:p-16 bg-gradient-to-r from-blue-900 via-blue-950 to-emerald-950">
-          
-          {/* Background Vibrant High-Tech Photography */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center opacity-70 mix-blend-screen scale-105 transition-transform duration-1000"
-            style={{
-              backgroundImage: `url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=2000&q=80')`
-            }}
-          />
-
-          {/* Glowing Colorful Gradient Overlay (Electric Blue, Cyan & Emerald Green) */}
-          <div className="absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-900/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-950/90 via-transparent to-emerald-950/80" />
-
-          {/* Top Logo & Metric Badges */}
-          <div className="absolute top-6 left-6 sm:top-10 sm:left-12 flex flex-wrap items-center gap-3 z-10">
-            <div className="bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-md border border-white/50">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
-              <span className="text-xs font-bold bg-gradient-to-r from-blue-700 to-emerald-600 bg-clip-text text-transparent uppercase tracking-wider">
-                B2B CORPORATE IT SUPPLIER
-              </span>
+    <section className="relative bg-white pt-10 sm:pt-14 pb-14 sm:pb-20 overflow-hidden">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Editorial Split Hero */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Copy (6 Cols) */}
+          <div
+            ref={copyRef}
+            className={`lg:col-span-6 space-y-6 reveal ${copyVisible ? 'is-visible' : ''}`}
+          >
+            <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200/70 text-emerald-800 px-3.5 py-1.5 rounded-full text-xs font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span>B2B Corporate IT Supplier</span>
             </div>
-            
-            <span className="bg-emerald-500/90 backdrop-blur-sm text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
-              <Zap className="w-3.5 h-3.5 text-yellow-300" />
-              เครดิตเทอม 30-60 วัน & ประกันศูนย์ไทยแท้
-            </span>
-          </div>
 
-          {/* Hero Content Stack */}
-          <div className="relative z-10 max-w-4xl space-y-4 sm:space-y-6">
-            
-            {/* Headline with clean Kanit regular font */}
-            <h1 className="font-normal text-4xl sm:text-6xl lg:text-7xl text-white leading-tight drop-shadow-md">
-              จัดหาคอมพิวเตอร์ โน้ตบุ๊ก <br />
-              <span className="bg-gradient-to-r from-cyan-300 via-emerald-300 to-teal-200 bg-clip-text text-transparent font-normal">
-                ระบบ Network & Anti-Virus องค์กร (B2B)
-              </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-medium text-slate-900 leading-[1.12] tracking-[-0.025em]">
+              จัดหาคอมพิวเตอร์ โน้ตบุ๊ก
+              <br />
+              ระบบ Network &amp; Anti-Virus
+              <br />
+              <span className="text-emerald-600">สำหรับองค์กรโดยเฉพาะ</span>
             </h1>
 
-            {/* Editorial Subtitle */}
-            <p className="text-base sm:text-xl text-blue-100/95 font-sans max-w-2xl font-normal leading-relaxed">
-              <strong className="text-white font-semibold">{companyInfo.nameTh}</strong> — ตัวแทนจำหน่ายและจัดหา 
-              <span className="text-cyan-300 font-semibold"> Hardware คอมพิวเตอร์, โน้ตบุ๊กธุรกิจ</span>, 
-              <span className="text-emerald-300 font-semibold"> วางระบบเครือข่าย Switch / Wi-Fi</span> และ 
-              <span className="text-purple-300 font-semibold"> ซอฟต์แวร์แอนตี้ไวรัสระดับองค์กร</span> พร้อมออกใบกำกับภาษีถูกต้อง 100%
+            <p className="text-base sm:text-[17px] text-slate-600 leading-[1.7] max-w-xl">
+              <span className="text-slate-900 font-medium">{companyInfo.nameTh}</span> ตัวแทนจำหน่ายและจัดหา
+              Hardware ธุรกิจ โน้ตบุ๊กองค์กร อุปกรณ์เครือข่าย และซอฟต์แวร์ความปลอดภัย Endpoint
+              ครบวงจร พร้อมบริการหลังการขายระดับองค์กร
             </p>
 
-            {/* Action Pill Pair */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            {/* Primary & Secondary Pill CTAs */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 onClick={onRequestQuote}
-                className="brand-btn-primary text-sm sm:text-base font-bold tracking-wide uppercase px-8 py-4 shadow-xl"
+                className="brand-btn-primary text-sm px-7 py-3.5"
               >
-                <span>ขอใบเสนอราคาด่วน / สั่งซื้อ B2B</span>
-                <ArrowRight className="w-4 h-4 ml-2 inline" />
+                <span>ขอใบเสนอราคา B2B</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </button>
 
               <button
                 onClick={onExploreServices}
-                className="bg-white/15 hover:bg-white/25 text-white border border-white/40 backdrop-blur-md text-sm sm:text-base font-bold tracking-wide uppercase px-8 py-4 rounded-full transition-all duration-200"
+                className="brand-btn-secondary text-sm px-7 py-3.5"
               >
-                <span>ดูรายการสินค้าและโซลูชัน</span>
+                <span>ดูสินค้าและโซลูชัน</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
+            {/* Subtle Check Strip */}
+            <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-x-6 gap-y-2.5 text-xs text-slate-600">
+              {highlights.map((item) => (
+                <div key={item} className="inline-flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
+          {/* Right Editorial Photography Stage (6 Cols) */}
+          <div
+            ref={visualRef}
+            className={`lg:col-span-6 reveal reveal-scale reveal-delay-2 ${
+              visualVisible ? 'is-visible' : ''
+            }`}
+          >
+            <div className="relative rounded-3xl overflow-hidden bg-slate-100 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] shadow-editorial group">
+              <img
+                src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1600&q=85"
+                alt="ชุดคอมพิวเตอร์และโน้ตบุ๊กสำหรับองค์กร B2B"
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent" />
+
+              {/* Clean Floating Spec Tag (Bottom-Left) */}
+              <div className="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-auto bg-white/92 backdrop-blur-xl rounded-2xl px-5 py-4 border border-white/60 shadow-modern flex items-center gap-4 max-w-sm">
+                <div className="h-10 w-10 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-5 h-5 text-emerald-400" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-slate-900 truncate">
+                    Authorized B2B Partner
+                  </p>
+                  <p className="text-[11px] text-slate-600 truncate">
+                    Dell · HP · Lenovo · Cisco · Trend Micro
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* 3-Up Bright Metric Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-          
-          <div className="bg-white p-6 rounded-2xl border border-blue-100 shadow-lg shadow-blue-500/5 flex items-start gap-4 hover:shadow-xl hover:border-blue-300 transition-all">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shrink-0">
-              <Laptop className="w-6 h-6" />
-            </div>
-            <div>
-              <p className="font-display text-2xl text-blue-900 uppercase">15,000+ UNITS DELIVERED</p>
-              <p className="text-xs text-slate-600 mt-0.5">คอมพิวเตอร์ PC & โน้ตบุ๊กจัดส่งสู่องค์กรทั่วประเทศ</p>
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-lg shadow-emerald-500/5 flex items-start gap-4 hover:shadow-xl hover:border-emerald-300 transition-all">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
-              <Network className="w-6 h-6" />
-            </div>
-            <div>
-              <p className="font-display text-2xl text-emerald-900 uppercase">ENTERPRISE B2B NETWORK</p>
-              <p className="text-xs text-slate-600 mt-0.5">ระบบ Switch, Wi-Fi 6/7 และเดินสาย LAN/Fiber Optic</p>
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-2xl border border-purple-100 shadow-lg shadow-purple-500/5 flex items-start gap-4 hover:shadow-xl hover:border-purple-300 transition-all">
-            <div className="w-12 h-12 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-600 shrink-0">
-              <ShieldAlert className="w-6 h-6" />
-            </div>
-            <div>
-              <p className="font-display text-2xl text-purple-900 uppercase">RANSOMWARE DEFENSE</p>
-              <p className="text-xs text-slate-600 mt-0.5">แอนตี้ไวรัสลิขสิทธิ์แท้พร้อม Cloud Centralized Console</p>
-            </div>
-          </div>
-
+        {/* 3-Up Minimalist Metric Strip */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mt-10 sm:mt-14">
+          <MetricItem
+            icon={Laptop}
+            value="15,000+"
+            label="เครื่องที่ส่งมอบสู่องค์กร"
+            sublabel="คอมพิวเตอร์ PC, Workstation และโน้ตบุ๊กธุรกิจทั่วประเทศ"
+            delay="reveal-delay-1"
+          />
+          <MetricItem
+            icon={Network}
+            value="99.9%"
+            label="เสถียรภาพระบบเครือข่าย"
+            sublabel="Managed Switch, Enterprise Wi-Fi 6/7 และ Fiber Optic"
+            delay="reveal-delay-2"
+          />
+          <MetricItem
+            icon={ShieldCheck}
+            value="100%"
+            label="ลิขสิทธิ์แท้ & ประกันศูนย์ไทย"
+            sublabel="แอนตี้ไวรัส Endpoint EDR พร้อม Centralized Console"
+            delay="reveal-delay-3"
+          />
         </div>
-
       </div>
     </section>
   );

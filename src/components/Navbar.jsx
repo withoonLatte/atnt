@@ -1,17 +1,26 @@
-import React, { useState } from 'react';
-import { Phone, Mail, Menu, X, Search, ChevronRight, Zap } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Phone, Mail, Menu, X, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { companyInfo } from '../data/companyInfo';
+import { useScrollProgress } from '../hooks/useEditorialMotion';
 
 export default function Navbar({ activeSection, onNavigate, onOpenQuote }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [scrolled, setScrolled] = useState(false);
+  const progress = useScrollProgress();
 
   const navLinks = [
     { id: 'hero', label: 'หน้าแรก' },
-    { id: 'services', label: 'บริการและโซลูชัน' },
+    { id: 'services', label: 'สินค้าและโซลูชัน' },
     { id: 'about', label: 'เกี่ยวกับ ATNT' },
     { id: 'contact', label: 'ติดต่อเรา' },
   ];
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleNavClick = (id) => {
     onNavigate(id);
@@ -19,157 +28,182 @@ export default function Navbar({ activeSection, onNavigate, onOpenQuote }) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
-      {/* Top Accent Gradient Line from Logo Colors */}
-      <div className="h-1 w-full bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500" />
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_4px_24px_-12px_rgba(15,23,42,0.08)]'
+          : 'bg-white/95 backdrop-blur-md border-b border-slate-100'
+      }`}
+    >
+      {/* Top Scroll Progress Bar */}
+      <div className="h-[2px] w-full bg-slate-100 relative overflow-hidden">
+        <div
+          className="h-full bg-gradient-to-r from-emerald-600 to-teal-500 transition-[width] duration-75 ease-out"
+          style={{ width: `${progress}%` }}
+          aria-hidden="true"
+        />
+      </div>
 
-      {/* 1. Utility Top Bar */}
-      <div className="bg-slate-50 border-b border-slate-200/70 px-4 sm:px-8 py-1.5 text-xs text-slate-600 font-medium">
+      {/* Subtle Utility Strip (collapses slightly on scroll) */}
+      <div
+        className={`hidden md:block bg-[#F8FAFC] border-b border-slate-200/60 px-6 lg:px-10 text-[11px] text-slate-500 transition-all duration-300 overflow-hidden ${
+          scrolled ? 'max-h-0 py-0 opacity-0 border-b-0' : 'max-h-10 py-1.5 opacity-100'
+        }`}
+      >
         <div className="max-w-[1440px] mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="font-bold text-blue-900 tracking-tight">
-              {companyInfo.nameTh}
-            </span>
-            <span className="hidden md:inline text-slate-300">|</span>
-            <span className="hidden md:inline text-slate-500">
-              เลขประจำตัวผู้เสียภาษี: {companyInfo.juristicId}
-            </span>
+            <span className="font-medium text-slate-800">{companyInfo.nameTh}</span>
+            <span className="text-slate-300">·</span>
+            <span>Tax ID: {companyInfo.juristicId}</span>
           </div>
 
-          <div className="flex items-center gap-5 text-xs">
-            <a 
-              href={`tel:${companyInfo.phones.main}`} 
-              className="flex items-center gap-1.5 text-blue-700 hover:text-blue-900 font-semibold transition-colors"
+          <div className="flex items-center gap-5">
+            <a
+              href={`tel:${companyInfo.phones.main}`}
+              className="flex items-center gap-1.5 hover:text-slate-900 transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-blue-600" />
+              <Phone className="w-3 h-3 text-emerald-600" aria-hidden="true" />
               <span>{companyInfo.phones.main}</span>
             </a>
-            <a 
-              href={`mailto:${companyInfo.emails.sales}`} 
-              className="hidden sm:flex items-center gap-1.5 text-emerald-700 hover:text-emerald-900 font-semibold transition-colors"
+            <a
+              href={`mailto:${companyInfo.emails.sales}`}
+              className="flex items-center gap-1.5 hover:text-slate-900 transition-colors"
             >
-              <Mail className="w-3.5 h-3.5 text-emerald-600" />
+              <Mail className="w-3 h-3 text-emerald-600" aria-hidden="true" />
               <span>{companyInfo.emails.sales}</span>
             </a>
-            <span className="hidden lg:flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              24/7 ON-CALL SUPPORT
+            <span className="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              B2B Corporate Support
             </span>
           </div>
         </div>
       </div>
 
-      {/* 2. Main Navigation Bar with Official ATNT Logo */}
-      <div className="px-4 sm:px-8 py-3">
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between">
-          
-          {/* Official Logo Brand Display */}
-          <button 
-            onClick={() => handleNavClick('hero')} 
-            className="flex items-center gap-3 text-left focus:outline-none group"
+      {/* Main Navigation */}
+      <div className="px-4 sm:px-6 lg:px-10 py-3">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+          {/* Official Brand Logo */}
+          <button
+            onClick={() => handleNavClick('hero')}
+            className="flex items-center gap-3 text-left group shrink-0"
+            aria-label="กลับไปยังหน้าแรก ATNT Technology"
           >
-            <div className="h-12 sm:h-14 w-auto flex items-center justify-center p-0.5 rounded-xl bg-white shadow-sm border border-slate-100 group-hover:scale-105 transition-transform duration-200">
-              <img 
-                src="/images/logo.png" 
-                alt="ATNT Technology Official Logo" 
+            <div className="h-10 sm:h-11 w-auto flex items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-[1.03]">
+              <img
+                src="/images/logo.png"
+                alt="ATNT Technology"
                 className="h-full w-auto object-contain"
               />
             </div>
-            
-            <div className="hidden sm:block">
-              <div className="flex items-center gap-1.5">
-                <span className="font-display text-2xl tracking-tight bg-gradient-to-r from-blue-700 via-blue-600 to-emerald-600 bg-clip-text text-transparent uppercase leading-none">
-                  ATNT TECHNOLOGY
-                </span>
-              </div>
-              <span className="text-[11px] text-slate-500 uppercase tracking-wider font-semibold block">
-                Enterprise System Integrator
+            <div className="hidden sm:block leading-tight">
+              <span className="block text-[15px] font-semibold tracking-tight text-slate-900">
+                ATNT Technology
+              </span>
+              <span className="block text-[10px] text-slate-500 uppercase tracking-[0.12em]">
+                Enterprise B2B IT
               </span>
             </div>
           </button>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-7">
+          {/* Desktop Navigation — Floating Pill Segment */}
+          <nav
+            aria-label="เมนูหลัก"
+            className="hidden lg:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/70"
+          >
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link.id)}
-                  className={`text-sm font-semibold transition-all relative py-1 ${
+                  className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-all duration-250 ${
                     isActive
-                      ? 'text-blue-700 font-bold'
-                      : 'text-slate-700 hover:text-blue-600'
+                      ? 'bg-white text-slate-900 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {link.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full" />
-                  )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Right Action Cluster */}
-          <div className="hidden sm:flex items-center gap-3.5">
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="ค้นหาบริการ..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="brand-search-pill text-xs w-40 md:w-52 pl-9 pr-4"
-              />
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            </div>
+          {/* Right CTA */}
+          <div className="hidden sm:flex items-center gap-3 shrink-0">
+            <a
+              href={`tel:${companyInfo.phones.main}`}
+              className="hidden xl:inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600 hover:text-slate-900 px-3 py-2 transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+              <span>{companyInfo.phones.main}</span>
+            </a>
 
             <button
               onClick={onOpenQuote}
-              className="brand-btn-primary text-xs font-bold uppercase tracking-wider px-6"
+              className="brand-btn-primary text-[13px] px-5 py-2.5 min-h-[40px]"
             >
               <span>ขอใบเสนอราคา</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden brand-btn-circular"
-            aria-label="Toggle Navigation"
+            className="lg:hidden brand-btn-circular"
+            aria-label={mobileMenuOpen ? 'ปิดเมนู' : 'เปิดเมนู'}
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-blue-700" /> : <Menu className="w-5 h-5 text-blue-700" />}
+            {mobileMenuOpen ? (
+              <X className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Menu className="w-4 h-4" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-white border-b border-slate-200 px-6 py-6 space-y-4 animate-in slide-in-from-top duration-150 shadow-lg">
-          <div className="space-y-1">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => handleNavClick(link.id)}
-                className={`w-full text-left py-3 text-base font-semibold flex items-center justify-between border-b border-slate-100 ${
-                  activeSection === link.id ? 'text-blue-700 font-bold bg-blue-50/50 px-3 rounded-lg' : 'text-slate-700'
-                }`}
-              >
-                <span>{link.label}</span>
-                <ChevronRight className="w-4 h-4 text-slate-400" />
-              </button>
-            ))}
-          </div>
+        <div className="lg:hidden bg-white border-t border-slate-100 px-5 py-5 space-y-4 animate-slide-fade shadow-modern">
+          <nav aria-label="เมนูมือถือ" className="space-y-1">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <button
+                  key={link.id}
+                  onClick={() => handleNavClick(link.id)}
+                  className={`w-full text-left px-4 py-3 rounded-2xl text-sm font-medium flex items-center justify-between transition-colors ${
+                    isActive
+                      ? 'bg-emerald-50 text-emerald-800'
+                      : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  <ChevronRight className="w-4 h-4 opacity-50" aria-hidden="true" />
+                </button>
+              );
+            })}
+          </nav>
 
-          <div className="pt-2">
+          <div className="pt-3 border-t border-slate-100 space-y-3">
+            <a
+              href={`tel:${companyInfo.phones.main}`}
+              className="flex items-center justify-center gap-2 text-xs font-medium text-slate-600 py-1"
+            >
+              <Phone className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+              <span>{companyInfo.phones.main}</span>
+            </a>
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenQuote();
               }}
-              className="brand-btn-primary w-full text-sm font-bold uppercase tracking-wider py-3.5"
+              className="brand-btn-primary w-full text-sm py-3.5"
             >
-              ขอใบเสนอราคา / ติดต่อด่วน
+              <span>ขอใบเสนอราคา / ติดต่อด่วน</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -1,28 +1,29 @@
 import React, { useState } from 'react';
-import { 
-  Monitor, 
-  Laptop, 
-  Network, 
-  ShieldAlert, 
-  FileText, 
-  Headphones, 
+import {
+  Monitor,
+  Laptop,
+  Network,
+  ShieldAlert,
+  FileText,
+  Headphones,
   ArrowRight,
+  ArrowUpRight,
   Briefcase,
   Factory,
   Hotel,
   Building2,
   GraduationCap,
-  Check,
-  Sparkles,
-  Zap
 } from 'lucide-react';
 import { servicesData, targetSectors } from '../data/servicesData';
+import { useReveal } from '../hooks/useEditorialMotion';
 
 export default function ServicesGrid({ onSelectService, onRequestQuote }) {
   const [selectedCategory, setSelectedCategory] = useState('ALL');
+  const [headerRef, headerVisible] = useReveal();
+  const [sectorsRef, sectorsVisible] = useReveal();
 
   const categories = [
-    { id: 'ALL', label: 'สินค้าและโซลูชันทั้งหมด' },
+    { id: 'ALL', label: 'ทั้งหมด' },
     { id: 'Hardware', label: 'คอมพิวเตอร์ & PC' },
     { id: 'Notebook', label: 'โน้ตบุ๊กธุรกิจ' },
     { id: 'Network', label: 'ระบบ Network' },
@@ -30,181 +31,216 @@ export default function ServicesGrid({ onSelectService, onRequestQuote }) {
     { id: 'B2B Service', label: 'บริการจัดซื้อ & ประกัน' },
   ];
 
-  const filteredServices = selectedCategory === 'ALL'
-    ? servicesData
-    : servicesData.filter(s => s.category === selectedCategory);
+  const filteredServices =
+    selectedCategory === 'ALL'
+      ? servicesData
+      : servicesData.filter((s) => s.category === selectedCategory);
 
-  // Vibrant high-res colorful imagery per B2B product
   const getServicePhoto = (id) => {
     switch (id) {
       case 'hardware-computer':
-        return 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80'; // Commercial PC & Workstation
+        return 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=900&q=85';
       case 'business-notebook':
-        return 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80'; // Commercial Business Laptop
+        return 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=85';
       case 'enterprise-network':
-        return 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80'; // Enterprise Network Switches & AP
+        return 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=85';
       case 'enterprise-antivirus':
-        return 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80'; // Anti-Virus & Cloud EDR
+        return 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85';
       case 'b2b-procurement':
-        return 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80'; // B2B Purchasing & Document
+        return 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85';
       case 'it-support-warranty':
-        return 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80'; // On-site Warranty Support
+        return 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85';
       default:
-        return 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80';
+        return 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=900&q=85';
     }
   };
 
   const getServiceIcon = (iconName) => {
+    const cls = 'w-4 h-4 text-slate-800';
     switch (iconName) {
-      case 'Monitor': return <Monitor className="w-5 h-5 text-blue-600" />;
-      case 'Laptop': return <Laptop className="w-5 h-5 text-cyan-600" />;
-      case 'Network': return <Network className="w-5 h-5 text-emerald-600" />;
-      case 'ShieldAlert': return <ShieldAlert className="w-5 h-5 text-purple-600" />;
-      case 'FileText': return <FileText className="w-5 h-5 text-blue-600" />;
-      case 'Headphones': return <Headphones className="w-5 h-5 text-emerald-600" />;
-      default: return <Monitor className="w-5 h-5 text-blue-600" />;
+      case 'Monitor':
+        return <Monitor className={cls} aria-hidden="true" />;
+      case 'Laptop':
+        return <Laptop className={cls} aria-hidden="true" />;
+      case 'Network':
+        return <Network className={cls} aria-hidden="true" />;
+      case 'ShieldAlert':
+        return <ShieldAlert className={cls} aria-hidden="true" />;
+      case 'FileText':
+        return <FileText className={cls} aria-hidden="true" />;
+      case 'Headphones':
+        return <Headphones className={cls} aria-hidden="true" />;
+      default:
+        return <Monitor className={cls} aria-hidden="true" />;
     }
   };
 
   const getSectorIcon = (name) => {
+    const cls = 'w-5 h-5 text-slate-800';
     switch (name) {
-      case 'Briefcase': return <Briefcase className="w-6 h-6 text-blue-600" />;
-      case 'Factory': return <Factory className="w-6 h-6 text-cyan-600" />;
-      case 'GraduationCap': return <GraduationCap className="w-6 h-6 text-emerald-600" />;
-      case 'Hotel': return <Hotel className="w-6 h-6 text-purple-600" />;
-      case 'Building2': return <Building2 className="w-6 h-6 text-indigo-600" />;
-      default: return <Briefcase className="w-6 h-6 text-blue-600" />;
+      case 'Briefcase':
+        return <Briefcase className={cls} aria-hidden="true" />;
+      case 'Factory':
+        return <Factory className={cls} aria-hidden="true" />;
+      case 'GraduationCap':
+        return <GraduationCap className={cls} aria-hidden="true" />;
+      case 'Hotel':
+        return <Hotel className={cls} aria-hidden="true" />;
+      case 'Building2':
+        return <Building2 className={cls} aria-hidden="true" />;
+      default:
+        return <Briefcase className={cls} aria-hidden="true" />;
     }
   };
 
   return (
-    <section id="services" className="bg-gradient-to-b from-white via-slate-50/50 to-white py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        
+    <section id="services" className="bg-white py-20 sm:py-28">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-slate-200">
+        <div
+          ref={headerRef}
+          className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-slate-200/70 reveal ${
+            headerVisible ? 'is-visible' : ''
+          }`}
+        >
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-              <span className="text-xs font-bold uppercase tracking-widest text-blue-700 block">
-                B2B PRODUCTS & CORPORATE SOLUTIONS
-              </span>
-            </div>
-            <h2 className="font-normal text-2xl sm:text-3xl text-slate-900">
-              สินค้าและบริการด้านไอทีสำหรับองค์กร (B2B)
+            <span className="editorial-eyebrow mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              Products &amp; Solutions
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-medium text-slate-900 leading-tight">
+              สินค้าและบริการด้านไอทีสำหรับองค์กร
             </h2>
           </div>
 
-          <div className="mt-4 sm:mt-0">
-            <button
-              onClick={onRequestQuote}
-              className="brand-btn-primary text-xs font-bold tracking-wider uppercase px-6 shadow-md"
-            >
-              <span>ขอใบเสนอราคาด่วน</span>
-            </button>
-          </div>
+          <button
+            onClick={onRequestQuote}
+            className="brand-btn-secondary text-sm self-start md:self-auto"
+          >
+            <span>ขอใบเสนอราคา</span>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
 
-        {/* Filter Chip Row */}
-        <div className="flex items-center gap-2.5 overflow-x-auto pb-4 mb-8 no-scrollbar">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`brand-filter-chip whitespace-nowrap text-xs ${
-                selectedCategory === cat.id ? 'brand-filter-chip-active' : ''
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+        {/* Clean Pill Filter Row */}
+        <div
+          className="flex items-center gap-2 overflow-x-auto pb-3 mb-10 no-scrollbar"
+          role="tablist"
+          aria-label="กรองหมวดหมู่สินค้าและบริการ"
+        >
+          {categories.map((cat) => {
+            const active = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`brand-filter-chip whitespace-nowrap ${
+                  active ? 'brand-filter-chip-active' : ''
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* 3-Up Product Grid */}
+        {/* 3-Up Editorial Product Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredServices.map((service) => (
-            <div
-              key={service.id}
-              className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col group"
+          {filteredServices.map((service, idx) => (
+            <article
+              key={`${selectedCategory}-${service.id}`}
+              style={{ animationDelay: `${idx * 60}ms` }}
+              className="editorial-card overflow-hidden flex flex-col group animate-slide-fade"
             >
-              {/* Vibrant Photo Stage */}
-              <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-900">
+              {/* Clean Photo Stage */}
+              <div className="relative h-52 w-full overflow-hidden bg-slate-100">
                 <img
                   src={getServicePhoto(service.id)}
                   alt={service.titleTh}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                
-                {/* Category Pill Tag */}
-                <div className="absolute top-4 left-4">
-                  <span className="bg-white/95 backdrop-blur-md text-blue-900 text-xs font-bold px-3 py-1 rounded-full shadow-md uppercase tracking-wider">
-                    {service.category}
-                  </span>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
 
-                {/* Service Icon Badge */}
-                <div className="absolute bottom-3 left-4 w-9 h-9 rounded-xl bg-white/95 backdrop-blur-md flex items-center justify-center shadow-md">
+                {/* Minimal Category Chip */}
+                <span className="absolute top-4 left-4 bg-white/95 backdrop-blur-md text-slate-900 text-[11px] font-medium px-3 py-1 rounded-full border border-white/60">
+                  {service.category}
+                </span>
+
+                {/* Icon Tile */}
+                <div className="absolute bottom-4 left-4 w-9 h-9 rounded-xl bg-white/95 backdrop-blur-md flex items-center justify-center shadow-sm">
                   {getServiceIcon(service.icon)}
                 </div>
               </div>
 
               {/* Card Body */}
-              <div className="p-6 sm:p-7 flex-grow flex flex-col justify-between space-y-4">
+              <div className="p-6 sm:p-7 flex-grow flex flex-col justify-between gap-5">
                 <div className="space-y-2">
-                  <h3 className="font-normal text-xl text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
+                  <h3 className="text-lg sm:text-xl font-medium text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug">
                     {service.titleTh}
                   </h3>
-                  <p className="text-xs text-slate-500 font-sans font-medium line-clamp-1">
+                  <p className="text-xs text-slate-500 font-medium line-clamp-1">
                     {service.titleEn}
                   </p>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3 pt-1">
+                  <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 pt-1">
                     {service.shortDesc}
                   </p>
                 </div>
 
-                {/* Key Bullet Highlights */}
-                <div className="space-y-1.5 pt-2 border-t border-slate-100 text-xs text-slate-700">
-                  {service.features.slice(0, 3).map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5" />
-                      <span className="truncate">{feat}</span>
+                {/* Key Highlights */}
+                <div className="space-y-2 pt-4 border-t border-slate-100 text-xs text-slate-700">
+                  {service.features.slice(0, 3).map((feat, i) => (
+                    <div key={i} className="flex items-start gap-2.5">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5"
+                        aria-hidden="true"
+                      />
+                      <span className="leading-snug">{feat}</span>
                     </div>
                   ))}
                 </div>
 
-                {/* Footer Action */}
-                <div className="pt-3 flex items-center justify-between border-t border-slate-100">
+                {/* Card Actions */}
+                <div className="pt-4 flex items-center justify-between border-t border-slate-100">
                   <button
                     onClick={() => onSelectService(service)}
-                    className="text-xs font-bold text-blue-700 hover:text-blue-900 flex items-center gap-1 group/btn"
+                    className="text-xs font-medium text-slate-900 hover:text-emerald-700 inline-flex items-center gap-1.5 group/btn transition-colors"
                   >
-                    <span>ดูสเปกและรายละเอียด</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                    <span>ดูรายละเอียดสเปก</span>
+                    <ArrowRight
+                      className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </button>
 
                   <button
                     onClick={onRequestQuote}
-                    className="brand-btn-primary text-xs px-4 py-2 min-h-[36px] shadow-sm"
+                    className="text-xs font-medium text-emerald-700 hover:text-white bg-emerald-50 hover:bg-emerald-600 px-3.5 py-2 rounded-full transition-colors"
                   >
                     ขอใบเสนอราคา
                   </button>
                 </div>
-
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
-        {/* Target Sectors Grid */}
-        <div className="mt-16 pt-12 border-t border-slate-200">
-          <div className="mb-8">
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 block mb-1">
-              B2B CLIENT PORTFOLIO & SECTORS
+        {/* Target Sectors Strip */}
+        <div
+          ref={sectorsRef}
+          className={`mt-20 pt-16 border-t border-slate-200/70 reveal ${
+            sectorsVisible ? 'is-visible' : ''
+          }`}
+        >
+          <div className="mb-10 max-w-2xl">
+            <span className="editorial-eyebrow mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              Industries We Serve
             </span>
-            <h3 className="font-normal text-2xl sm:text-3xl text-slate-900">
-              กลุ่มลูกค้าธุรกิจที่ไว้วางใจจัดซื้ออุปกรณ์ไอทีกับ ATNT
+            <h3 className="text-2xl sm:text-3xl font-medium text-slate-900 leading-tight">
+              กลุ่มลูกค้าองค์กรที่ไว้วางใจจัดซื้อกับ ATNT
             </h3>
           </div>
 
@@ -212,24 +248,21 @@ export default function ServicesGrid({ onSelectService, onRequestQuote }) {
             {targetSectors.map((sector, idx) => (
               <div
                 key={idx}
-                className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between h-full"
+                className="bg-[#F8FAFC] hover:bg-white p-6 rounded-2xl border border-slate-200/70 hover:border-emerald-300/60 hover:shadow-modern transition-all duration-300 flex flex-col gap-4"
               >
+                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/70 flex items-center justify-center">
+                  {getSectorIcon(sector.icon)}
+                </div>
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-4 shadow-sm">
-                    {getSectorIcon(sector.icon)}
-                  </div>
-                  <h4 className="text-sm font-bold text-slate-900 leading-snug mb-1">
+                  <h4 className="text-sm font-semibold text-slate-900 leading-snug mb-1">
                     {sector.title}
                   </h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {sector.desc}
-                  </p>
+                  <p className="text-xs text-slate-600 leading-relaxed">{sector.desc}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );
